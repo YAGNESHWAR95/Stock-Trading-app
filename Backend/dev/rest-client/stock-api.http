@@ -1,0 +1,48 @@
+### Stock Trading Simulator — REST Client (VS Code REST Client / IntelliJ HTTP)
+### Set @base to your API origin. Default matches Backend server.js.
+
+@base = http://localhost:4000
+
+### Health (includes MongoDB ready flag)
+GET {{base}}/api/health
+
+### Simulated market quotes + symbol list
+GET {{base}}/api/market
+
+### Portfolio snapshot (cash, equity, holdings)
+GET {{base}}/api/portfolio
+
+### Profit / loss analytics
+GET {{base}}/api/analytics
+
+### Transaction log (optional ?limit=1–200)
+GET {{base}}/api/transactions?limit=50
+
+### Order book depth for a symbol
+GET {{base}}/api/orderbook/AAPL
+
+### Place market buy
+POST {{base}}/api/orders
+Content-Type: application/json
+
+{
+  "symbol": "AAPL",
+  "side": "buy",
+  "type": "market",
+  "qty": 1
+}
+
+### Place limit sell
+POST {{base}}/api/orders
+Content-Type: application/json
+
+{
+  "symbol": "AAPL",
+  "side": "sell",
+  "type": "limit",
+  "qty": 5,
+  "limitPrice": 200
+}
+
+### SSE live stream (open in browser or use a tool that supports SSE)
+# GET {{base}}/api/stream
