@@ -1,7 +1,7 @@
 export const PORT = Number(process.env.PORT) || 4000;
 
 export const MONGODB_URI =
-  process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/stock-simulator";
+  process.env.MONGODB_URI;
 
 export const JWT_SECRET =
   process.env.JWT_SECRET || "dev-change-me-in-production-use-long-random-string";
